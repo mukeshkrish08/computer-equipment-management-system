@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Search for a Customer - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Search for a Customer</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="products.xhtml" styleClass="nav-link" value="Products"/>
+        <h:link outcome="customers.xhtml" styleClass="nav-link nav-active" value="Customers"/>
+        <h:link outcome="orders.xhtml" styleClass="nav-link" value="Orders"/>
+        <span class="nav-separator"></span>
+        <span class="nav-user">#{authView.authenticatedUser.firstName}</span>
+        <h:form styleClass="nav-logout-form"><h:commandLink action="#{authView.logout}" styleClass="nav-link" value="Sign Out"/></h:form>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-back">
+            <h:link outcome="customers.xhtml" styleClass="back-link" value="Back to Customers"/> <span class="back-separator">| </span> <h:link outcome="dashboard.xhtml" styleClass="back-link" value="Dashboard"/>
+        </div>
+
+        <div class="card">
+            <h2>Search for a customer</h2>
+            <p class="lead-text">Enter a customer name to find matching customers.</p>
+
+            <h:form>
+                <div class="search-bar">
+                    <h:inputText value="#{customerView.searchTerm}"
+                                 styleClass="form-input search-input"
+                                 pt:placeholder="e.g. Smith">
+                    </h:inputText>
+                    <h:commandButton value="Search for a customer" styleClass="btn">
+                        <f:param name="search" value="#{customerView.searchTerm}"/>
+                    </h:commandButton>
+                </div>
+            </h:form>
+        </div>
+
+        <h:panelGroup layout="block" styleClass="listing-section" rendered="#{customerView.searchPerformed}">
+            <h2>Found Customers
+                <span class="count-badge">#{customerView.searchResults.size()}</span>
+            </h2>
+
+            <h:dataTable value="#{customerView.searchResults}" var="c"
+                         styleClass="data-table" headerClass="data-table-header"
+                         rendered="#{not empty customerView.searchResults}">
+                <h:column><f:facet name="header">Name</f:facet>#{c.firstName} #{c.lastName}</h:column>
+                <h:column><f:facet name="header">Email</f:facet>#{c.email}</h:column>
+                <h:column><f:facet name="header">Phone</f:facet>#{c.phone}</h:column>
+                <h:column><f:facet name="header">Address</f:facet>#{c.address}</h:column>
+                <h:column>
+                    <f:facet name="header">Action</f:facet>
+                    <h:link outcome="customer-detail.xhtml" value="View Details">
+                        <f:param name="customerId" value="#{c.id}"/>
+                    </h:link>
+                </h:column>
+            </h:dataTable>
+
+            <h:panelGroup layout="block" styleClass="empty-state" rendered="#{empty customerView.searchResults}">
+                <p>No customers found matching that name.</p>
+            </h:panelGroup>
+        </h:panelGroup>
+    </ui:define>
+</ui:composition>

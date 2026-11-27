@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Search for a Laptop - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Search for a Laptop</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="products.xhtml" styleClass="nav-link nav-active" value="Products"/>
+        <h:link outcome="customers.xhtml" styleClass="nav-link" value="Customers"/>
+        <h:link outcome="orders.xhtml" styleClass="nav-link" value="Orders"/>
+        <span class="nav-separator"></span>
+        <span class="nav-user">#{authView.authenticatedUser.firstName}</span>
+        <h:form styleClass="nav-logout-form"><h:commandLink action="#{authView.logout}" styleClass="nav-link" value="Sign Out"/></h:form>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-back">
+            <h:link outcome="products.xhtml" styleClass="back-link" value="Back to Products"/> <span class="back-separator">| </span> <h:link outcome="dashboard.xhtml" styleClass="back-link" value="Dashboard"/>
+        </div>
+
+        <div class="card">
+            <h2>Search for a laptop</h2>
+            <p class="lead-text">Enter a laptop model to find matching laptops.</p>
+
+            <h:form>
+                <div class="search-bar">
+                    <h:inputText value="#{productView.modelSearch}"
+                                 styleClass="form-input search-input"
+                                 pt:placeholder="e.g. ThinkPad">
+                    </h:inputText>
+                    <h:commandButton value="Search for a laptop" styleClass="btn">
+                        <f:param name="model" value="#{productView.modelSearch}"/>
+                    </h:commandButton>
+                </div>
+            </h:form>
+        </div>
+
+        <h:panelGroup layout="block" styleClass="listing-section" rendered="#{productView.searchPerformed}">
+            <h2>Found Laptops
+                <span class="count-badge">#{productView.laptopSearchResults.size()}</span>
+            </h2>
+
+            <h:dataTable value="#{productView.laptopSearchResults}" var="l"
+                         styleClass="data-table" headerClass="data-table-header"
+                         rendered="#{not empty productView.laptopSearchResults}">
+                <h:column><f:facet name="header">Brand</f:facet>#{l.brand}</h:column>
+                <h:column><f:facet name="header">Model</f:facet>#{l.model}</h:column>
+                <h:column><f:facet name="header">Display</f:facet>#{l.displaySize}</h:column>
+                <h:column><f:facet name="header">OS</f:facet>#{l.operatingSystem}</h:column>
+                <h:column>
+                    <f:facet name="header">Price</f:facet>
+                    <h:outputText value="#{l.price}">
+                        <f:convertNumber type="currency" currencySymbol="$" minFractionDigits="2"/>
+                    </h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">Stock</f:facet>#{l.stockQuantity}</h:column>
+                <h:column>
+                    <f:facet name="header">Details</f:facet>
+                    <h:link outcome="product-detail.xhtml" value="View">
+                        <f:param name="productId" value="#{l.id}"/>
+                    </h:link>
+                </h:column>
+            </h:dataTable>
+
+            <h:panelGroup layout="block" styleClass="empty-state" rendered="#{empty productView.laptopSearchResults}">
+                <p>No laptops found matching that model.</p>
+            </h:panelGroup>
+        </h:panelGroup>
+    </ui:define>
+</ui:composition>

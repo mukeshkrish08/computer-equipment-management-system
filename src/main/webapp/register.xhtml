@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Register - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Create Account</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="login.xhtml" styleClass="nav-link" value="Sign In"/>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="card">
+            <h2>Complete your registration</h2>
+            <p class="lead-text">Enter the verification code sent to your email,
+               then fill in your account details.</p>
+
+            <h:form>
+                <div class="form-grid">
+                    <!-- Verification section -->
+                    <h3 class="form-section-heading">Verification</h3>
+
+                    <div class="form-field">
+                        <h:outputLabel for="code" value="Verification code"/>
+                        <h:inputText id="code" pt:placeholder="Enter the code from your email"
+                                     value="#{authView.regVerificationCode}"
+                                     required="true"
+                                     requiredMessage="Please enter the verification code."
+                                     styleClass="form-input"/>
+                        <h:message for="code" styleClass="field-error"/>
+                    </div>
+
+                    <!-- Personal information section -->
+                    <h3 class="form-section-heading">Personal Information</h3>
+
+                    <div class="form-field">
+                        <h:outputLabel for="firstName" value="First name"/>
+                        <h:inputText id="firstName" pt:placeholder="e.g. John"
+                                     value="#{authView.regFirstName}"
+                                     required="true"
+                                     requiredMessage="Please enter your first name."
+                                     styleClass="form-input"/>
+                        <h:message for="firstName" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="lastName" value="Last name"/>
+                        <h:inputText id="lastName" pt:placeholder="e.g. Smith"
+                                     value="#{authView.regLastName}"
+                                     required="true"
+                                     requiredMessage="Please enter your last name."
+                                     styleClass="form-input"/>
+                        <h:message for="lastName" styleClass="field-error"/>
+                    </div>
+
+                    <!-- Account credentials section -->
+                    <h3 class="form-section-heading">Account Credentials</h3>
+
+                    <div class="form-field form-field-full">
+                        <div class="password-rules">
+                            Password must be at least 8 characters long.
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="regUsername" value="Username *"/>
+                        <h:inputText id="regUsername"
+                                     value="#{authView.regUsername}"
+                                     required="true"
+                                     requiredMessage="Please choose a username."
+                                     styleClass="form-input"
+                                     pt:placeholder="Choose a username"/>
+                        <h:message for="regUsername" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="regPassword" value="Password *"/>
+                        <h:inputSecret id="regPassword"
+                                       value="#{authView.regPassword}"
+                                       required="true"
+                                       requiredMessage="Please enter a password."
+                                       styleClass="form-input"
+                                       pt:placeholder="Minimum 8 characters"/>
+                        <h:message for="regPassword" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="regPasswordConfirm" value="Confirm password *"/>
+                        <h:inputSecret id="regPasswordConfirm"
+                                       value="#{authView.regPasswordConfirm}"
+                                       required="true"
+                                       requiredMessage="Please confirm your password."
+                                       styleClass="form-input"
+                                       pt:placeholder="Re-enter your password"/>
+                        <h:message for="regPasswordConfirm" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-actions">
+                        <h:commandButton value="Create Account"
+                                         action="#{authView.completeRegistration}"
+                                         styleClass="btn"/>
+                        <h:link outcome="index.xhtml"
+                                styleClass="btn btn-secondary"
+                                value="Cancel"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+
+</ui:composition>

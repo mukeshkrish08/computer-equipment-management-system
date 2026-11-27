@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Create Order - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Create Order</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="products.xhtml" styleClass="nav-link" value="Products"/>
+        <h:link outcome="customers.xhtml" styleClass="nav-link" value="Customers"/>
+        <h:link outcome="orders.xhtml" styleClass="nav-link" value="Orders"/>
+        <span class="nav-separator"></span>
+        <span class="nav-user">#{authView.authenticatedUser.firstName}</span>
+        <h:form styleClass="nav-logout-form"><h:commandLink action="#{authView.logout}" styleClass="nav-link" value="Sign Out"/></h:form>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-back">
+            <h:link outcome="orders.xhtml" styleClass="back-link" value="Back to Orders"/> <span class="back-separator">| </span> <h:link outcome="dashboard.xhtml" styleClass="back-link" value="Dashboard"/>
+        </div>
+
+        <div class="card">
+            <h2>Place a new order</h2>
+            <p class="lead-text">Select an existing customer and an existing product to create an order. The order date is recorded automatically when the order is placed.</p>
+
+            <h:panelGroup layout="block" styleClass="info-notice" rendered="#{empty orderView.customerOptions}">
+                <p>No customers available. <h:link outcome="add-customer.xhtml" value="Add a customer first."/></p>
+            </h:panelGroup>
+            <h:panelGroup layout="block" styleClass="info-notice" rendered="#{empty orderView.productOptions}">
+                <p>No products available. Add a <h:link outcome="add-laptop.xhtml" value="laptop"/> or <h:link outcome="add-smartphone.xhtml" value="smartphone"/> first.</p>
+            </h:panelGroup>
+
+            <h:form rendered="#{not empty orderView.customerOptions and not empty orderView.productOptions}">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <h:outputLabel for="customer" value="Customer *"/>
+                        <h:selectOneMenu id="customer"
+                                         value="#{orderView.selectedCustomerId}"
+                                         required="true"
+                                         requiredMessage="Please select a customer."
+                                         styleClass="form-input">
+                            <f:selectItem itemLabel="-- Select Customer --" itemValue="" noSelectionOption="true"/>
+                            <f:selectItems value="#{orderView.customerOptions}" var="c"
+                                           itemValue="#{c.id}"
+                                           itemLabel="#{c.firstName} #{c.lastName}"/>
+                        </h:selectOneMenu>
+                        <h:message for="customer" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="product" value="Product *"/>
+                        <h:selectOneMenu id="product"
+                                         value="#{orderView.selectedProductId}"
+                                         required="true"
+                                         requiredMessage="Please select a product."
+                                         styleClass="form-input">
+                            <f:selectItem itemLabel="-- Select Product --" itemValue="" noSelectionOption="true"/>
+                            <f:selectItems value="#{orderView.productOptions}" var="p"
+                                           itemValue="#{p.id}"
+                                           itemLabel="#{orderView.getProductLabel(p)}"/>
+                        </h:selectOneMenu>
+                        <h:message for="product" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="quantity" value="Quantity *"/>
+                        <h:inputText id="quantity"
+                                     value="#{orderView.quantity}"
+                                     required="true"
+                                     requiredMessage="Please enter a quantity."
+                                     converterMessage="Enter a whole number for quantity."
+                                     styleClass="form-input" pt:placeholder="e.g. 1">
+                            <f:convertNumber integerOnly="true"/>
+                        </h:inputText>
+                        <h:message for="quantity" styleClass="field-error"/>
+                        <small class="form-hint">Number of units to order</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <h:commandButton value="Create Order"
+                                         action="#{orderView.createOrder}"
+                                         styleClass="btn"/>
+                        <h:link outcome="orders.xhtml"
+                                styleClass="btn btn-secondary"
+                                value="Cancel"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

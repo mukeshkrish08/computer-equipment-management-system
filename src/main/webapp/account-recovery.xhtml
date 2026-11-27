@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Reset Password - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Reset Password</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="login.xhtml" styleClass="nav-link" value="Sign In"/>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="card card-narrow">
+            <h2>Recover your account</h2>
+            <p class="lead-text">Your account details are shown below. The recovery code is valid for 30 minutes. If you requested multiple codes, use the latest one.
+               If you need to reset your password, enter the code and choose a new password.</p>
+
+            <!-- Display recovered account details for users who forgot credentials -->
+            <h:panelGroup layout="block" styleClass="info-notice"
+                 rendered="#{authView.recoveryAccount ne null}">
+                <div class="detail-grid">
+                    <div class="detail-row">
+                        <span class="detail-label">First Name</span>
+                        <span class="detail-value">#{authView.recoveryAccount.firstName}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Last Name</span>
+                        <span class="detail-value">#{authView.recoveryAccount.lastName}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Username</span>
+                        <span class="detail-value">#{authView.recoveryAccount.username}</span>
+                    </div>
+                </div>
+                <p>If you only needed your username, you can return to
+                   <h:link outcome="login.xhtml" value="Sign In"/> now.
+                   Otherwise, set a new password below.</p>
+            </h:panelGroup>
+
+            <h:form>
+                <div class="form-grid form-single-col">
+                    <div class="form-field">
+                        <h:outputLabel for="recoveryCode" value="Recovery code"/>
+                        <h:inputText id="recoveryCode" pt:placeholder="Enter the code from your email"
+                                     value="#{authView.recoveryCode}"
+                                     required="true"
+                                     requiredMessage="Please enter the recovery code."
+                                     styleClass="form-input"/>
+                        <h:message for="recoveryCode" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="newPassword" value="New password"/>
+                        <h:inputSecret id="newPassword" pt:placeholder="Minimum 8 characters"
+                                       value="#{authView.newPassword}"
+                                       required="true"
+                                       requiredMessage="Please enter a new password."
+                                       styleClass="form-input"/>
+                        <h:message for="newPassword" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="confirmPassword" value="Confirm new password"/>
+                        <h:inputSecret id="confirmPassword" pt:placeholder="Re-enter your new password"
+                                       value="#{authView.newPasswordConfirm}"
+                                       required="true"
+                                       requiredMessage="Please confirm your new password."
+                                       styleClass="form-input"/>
+                        <h:message for="confirmPassword" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-actions">
+                        <h:commandButton value="Reset Password"
+                                         action="#{authView.completeRecovery}"
+                                         styleClass="btn"/>
+                        <h:link outcome="login.xhtml"
+                                styleClass="btn btn-secondary"
+                                value="Cancel"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+
+</ui:composition>

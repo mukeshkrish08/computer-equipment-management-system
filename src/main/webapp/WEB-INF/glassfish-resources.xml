@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE resources PUBLIC
+    "-//GlassFish.org//DTD GlassFish Application Server 3.1
+      Resource Definitions//EN"
+    "http://glassfish.org/dtds/glassfish-resources_1_5.dtd">
+<!--
+    GlassFish Automatic Resource Configuration
+
+    This file creates the JDBC connection pool and JNDI datasource
+    automatically when the application is deployed to GlassFish.
+
+    Before deploying, update the user and password properties below
+    to match your local MySQL configuration. See README.md for full
+    setup instructions.
+-->
+<resources>
+    <jdbc-connection-pool
+        name="ComputerEquipmentPool"
+        datasource-classname="com.mysql.cj.jdbc.MysqlDataSource"
+        res-type="javax.sql.DataSource">
+        <property name="serverName" value="localhost"/>
+        <property name="portNumber" value="3306"/>
+        <property name="databaseName" value="computer_equipment"/>
+        <property name="user" value="your_mysql_user"/>
+        <property name="password" value="your_mysql_password"/>
+        <property name="useSSL" value="false"/>
+        <property name="allowPublicKeyRetrieval" value="true"/>
+    </jdbc-connection-pool>
+    <jdbc-resource
+        pool-name="ComputerEquipmentPool"
+        jndi-name="jdbc/ComputerEquipment"/>
+</resources>

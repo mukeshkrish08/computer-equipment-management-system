@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Products - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Products</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="products.xhtml" styleClass="nav-link nav-active" value="Products"/>
+        <h:link outcome="customers.xhtml" styleClass="nav-link" value="Customers"/>
+        <h:link outcome="orders.xhtml" styleClass="nav-link" value="Orders"/>
+        <span class="nav-separator"></span>
+        <span class="nav-user">#{authView.authenticatedUser.firstName}</span>
+        <h:form styleClass="nav-logout-form"><h:commandLink action="#{authView.logout}" styleClass="nav-link" value="Sign Out"/></h:form>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-back">
+            <h:link outcome="dashboard.xhtml" styleClass="back-link" value="Back to Dashboard"/>
+        </div>
+        <div class="page-actions">
+            <h:link outcome="add-laptop.xhtml" styleClass="btn" value="Add Laptop"/>
+            <h:link outcome="add-smartphone.xhtml" styleClass="btn" value="Add Smartphone"/>
+            <h:link outcome="search-laptop.xhtml" styleClass="btn btn-secondary" value="Search for a Laptop"/>
+            <h:link outcome="search-phone.xhtml" styleClass="btn btn-secondary" value="Search for a Phone"/>
+        </div>
+
+        <h:form styleClass="search-bar">
+            <h:inputText value="#{productView.searchTerm}"
+                         styleClass="form-input search-input"
+                         pt:placeholder="Search by brand or model"/>
+            <h:commandButton value="Search" styleClass="btn"/>
+            <h:link outcome="products.xhtml" styleClass="btn btn-secondary"
+                    value="Clear" rendered="#{not empty productView.searchTerm}"/>
+        </h:form>
+
+        <!-- Laptops section -->
+        <div class="listing-section">
+            <h2>Laptops
+                <span class="count-badge">#{productView.laptopList.size()}</span>
+            </h2>
+
+            <h:dataTable value="#{productView.laptopList}" var="l"
+                         styleClass="data-table"
+                         headerClass="data-table-header"
+                         rendered="#{not empty productView.laptopList}">
+                <h:column>
+                    <f:facet name="header">Brand</f:facet>
+                    #{l.brand}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Model</f:facet>
+                    #{l.model}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Display</f:facet>
+                    #{l.displaySize}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">OS</f:facet>
+                    #{l.operatingSystem}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Price</f:facet>
+                    <h:outputText value="#{l.price}">
+                        <f:convertNumber type="currency" currencySymbol="$" minFractionDigits="2"/>
+                    </h:outputText>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Stock</f:facet>
+                    #{l.stockQuantity}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Details</f:facet>
+                    <h:link outcome="product-detail.xhtml" value="View">
+                        <f:param name="productId" value="#{l.id}"/>
+                    </h:link>
+                </h:column>
+            </h:dataTable>
+
+            <h:panelGroup layout="block" styleClass="empty-state" rendered="#{empty productView.laptopList}">
+                <p>No laptops have been added yet.</p>
+                <p class="form-hint">Add a laptop to begin building the product catalogue.</p>
+                <h:link outcome="add-laptop.xhtml" styleClass="btn btn-secondary" value="Add Laptop"/>
+            </h:panelGroup>
+        </div>
+
+        <!-- Smartphones section -->
+        <div class="listing-section">
+            <h2>Smartphones
+                <span class="count-badge">#{productView.smartphoneList.size()}</span>
+            </h2>
+
+            <h:dataTable value="#{productView.smartphoneList}" var="s"
+                         styleClass="data-table"
+                         headerClass="data-table-header"
+                         rendered="#{not empty productView.smartphoneList}">
+                <h:column>
+                    <f:facet name="header">Brand</f:facet>
+                    #{s.brand}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Model</f:facet>
+                    #{s.model}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Display</f:facet>
+                    #{s.displaySize}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">OS</f:facet>
+                    #{s.operatingSystem}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Price</f:facet>
+                    <h:outputText value="#{s.price}">
+                        <f:convertNumber type="currency" currencySymbol="$" minFractionDigits="2"/>
+                    </h:outputText>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Stock</f:facet>
+                    #{s.stockQuantity}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Details</f:facet>
+                    <h:link outcome="product-detail.xhtml" value="View">
+                        <f:param name="productId" value="#{s.id}"/>
+                    </h:link>
+                </h:column>
+            </h:dataTable>
+
+            <h:panelGroup layout="block" styleClass="empty-state" rendered="#{empty productView.smartphoneList}">
+                <p>No smartphones have been added yet.</p>
+                <p class="form-hint">Add a smartphone to expand the product catalogue.</p>
+                <h:link outcome="add-smartphone.xhtml" styleClass="btn btn-secondary" value="Add Smartphone"/>
+            </h:panelGroup>
+        </div>
+    </ui:define>
+</ui:composition>

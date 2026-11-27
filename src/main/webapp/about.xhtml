@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html">
+
+    <ui:define name="title">About - Computer Equipment Store</ui:define>
+    <ui:define name="heading">About</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="index.xhtml" styleClass="nav-link" value="Home"/>
+        <h:link outcome="login.xhtml" styleClass="nav-link" value="Sign In"/>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-back">
+            <h:link outcome="index.xhtml" styleClass="back-link" value="Back to Welcome"/>
+        </div>
+
+        <div class="card card-narrow-wide">
+            <h2>Computer Equipment Management System</h2>
+
+            <p>This application is a secured Jakarta EE web system developed
+               for managing a computer equipment trading business. It allows
+               authenticated users to manage laptop and smartphone products,
+               maintain customer records, and create customer orders.</p>
+
+            <p>The system implements a three-tier enterprise architecture
+               using Jakarta Faces for the presentation tier, Enterprise
+               JavaBeans for the business tier, and Jakarta Persistence API
+               with MySQL for the persistence tier.</p>
+
+            <p>Key features include user registration with email verification,
+               secure login with session-based authentication, account recovery,
+               full CRUD operations for products and customers, transactional
+               order processing with automatic stock management, and structured
+               business logic delegation through stateless EJB services.</p>
+
+            <p class="about-version">Version 1.0</p>
+        </div>
+
+        <div class="card card-narrow-wide">
+            <h3>Technology Stack</h3>
+            <p>Jakarta EE 10, Jakarta Faces (JSF), Enterprise JavaBeans (EJB),
+               Jakarta Persistence API (JPA) with EclipseLink, MySQL 8,
+               GlassFish 7, Maven, Java 21.</p>
+        </div>
+    </ui:define>
+
+</ui:composition>

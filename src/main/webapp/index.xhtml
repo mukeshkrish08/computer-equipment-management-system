@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html">
+
+    <ui:define name="title">Welcome - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Computer Equipment Store</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="about.xhtml" styleClass="nav-link" value="About"/>
+        <h:link outcome="login.xhtml" styleClass="nav-link" value="Sign In"/>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="hero">
+            <h2>Computer Equipment Trading System</h2>
+            <p>Manage products, customers and orders for your
+               computer equipment trading business.</p>
+        </div>
+
+        <div class="welcome-actions">
+            <h:link outcome="login.xhtml" styleClass="action-tile">
+                <h3>Sign In</h3>
+                <p>Sign in to access the management system.</p>
+            </h:link>
+            <h:link outcome="email-verification.xhtml" styleClass="action-tile">
+                <h3>Create Account</h3>
+                <p>Register a new operator account.</p>
+            </h:link>
+        </div>
+    </ui:define>
+
+</ui:composition>

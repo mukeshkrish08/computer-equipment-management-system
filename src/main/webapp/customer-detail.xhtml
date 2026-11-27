@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core">
+
+    <ui:define name="title">Customer Details - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Customer Details</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="products.xhtml" styleClass="nav-link" value="Products"/>
+        <h:link outcome="customers.xhtml" styleClass="nav-link nav-active" value="Customers"/>
+        <h:link outcome="orders.xhtml" styleClass="nav-link" value="Orders"/>
+        <span class="nav-separator"></span>
+        <span class="nav-user">#{authView.authenticatedUser.firstName}</span>
+        <h:form styleClass="nav-logout-form"><h:commandLink action="#{authView.logout}" styleClass="nav-link" value="Sign Out"/></h:form>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-back">
+            <h:link outcome="customers.xhtml" styleClass="back-link" value="Back to Customers"/> <span class="back-separator">| </span> <h:link outcome="dashboard.xhtml" styleClass="back-link" value="Dashboard"/>
+        </div>
+
+        <!-- STATE A: Customer found - show info card -->
+        <h:panelGroup layout="block" styleClass="card" rendered="#{customerView.selectedCustomer ne null}">
+            <h2>#{customerView.selectedCustomer.firstName} #{customerView.selectedCustomer.lastName}</h2>
+
+            <div class="detail-grid">
+                <h3 class="form-section-heading">Customer Information</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Customer ID</span>
+                    <span class="detail-value">#{customerView.selectedCustomer.id}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Name</span>
+                    <span class="detail-value">#{customerView.selectedCustomer.firstName} #{customerView.selectedCustomer.lastName}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Email</span>
+                    <span class="detail-value">#{customerView.selectedCustomer.email}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Phone</span>
+                    <span class="detail-value">#{customerView.selectedCustomer.phone}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Address</span>
+                    <span class="detail-value">#{customerView.selectedCustomer.address}</span>
+                </div>
+            </div>
+        </h:panelGroup>
+
+        <!-- STATE A continued: Customer has orders - show order table -->
+        <h:panelGroup layout="block" styleClass="listing-section"
+                      rendered="#{customerView.selectedCustomer ne null and not empty customerView.customerOrders}">
+            <h2>Orders
+                <span class="count-badge">#{customerView.customerOrders.size()}</span>
+            </h2>
+
+            <h:dataTable value="#{customerView.customerOrders}" var="o"
+                         styleClass="data-table" headerClass="data-table-header">
+                <h:column><f:facet name="header">Order #</f:facet>#{o.id}</h:column>
+                <h:column>
+                    <f:facet name="header">Date</f:facet>
+                    <h:outputText value="#{o.orderDate}">
+                        <f:convertDateTime pattern="dd MMM yyyy HH:mm" type="date"/>
+                    </h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">Product</f:facet>#{o.product.brand} #{o.product.model}</h:column>
+                <h:column>
+                    <f:facet name="header">Unit Price</f:facet>
+                    <h:outputText value="#{o.product.price}">
+                        <f:convertNumber type="currency" currencySymbol="$" minFractionDigits="2"/>
+                    </h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">Qty</f:facet>#{o.quantity}</h:column>
+                <h:column>
+                    <f:facet name="header">Total Price</f:facet>
+                    <h:outputText value="#{o.totalPrice}">
+                        <f:convertNumber type="currency" currencySymbol="$" minFractionDigits="2"/>
+                    </h:outputText>
+                </h:column>
+            </h:dataTable>
+        </h:panelGroup>
+
+        <!-- STATE B: Customer exists but no orders -->
+        <h:panelGroup layout="block" styleClass="listing-section"
+                      rendered="#{customerView.selectedCustomer ne null and empty customerView.customerOrders}">
+            <h2>Orders <span class="count-badge">0</span></h2>
+            <h:panelGroup layout="block" styleClass="empty-state">
+                <p>This customer has no orders yet.</p>
+            </h:panelGroup>
+        </h:panelGroup>
+
+        <!-- STATE C: Customer not found -->
+        <h:panelGroup layout="block" styleClass="card"
+                      rendered="#{customerView.selectedCustomer eq null}">
+            <h:panelGroup layout="block" styleClass="empty-state">
+                <p>Customer not found.</p>
+                <h:link outcome="customers.xhtml" styleClass="btn btn-secondary" value="Back to Customers"/>
+            </h:panelGroup>
+        </h:panelGroup>
+    </ui:define>
+</ui:composition>

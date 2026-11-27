@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Add Laptop - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Add Laptop</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="products.xhtml" styleClass="nav-link" value="Products"/>
+        <h:link outcome="customers.xhtml" styleClass="nav-link" value="Customers"/>
+        <h:link outcome="orders.xhtml" styleClass="nav-link" value="Orders"/>
+        <span class="nav-separator"></span>
+        <span class="nav-user">#{authView.authenticatedUser.firstName}</span>
+        <h:form styleClass="nav-logout-form"><h:commandLink action="#{authView.logout}" styleClass="nav-link" value="Sign Out"/></h:form>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-back">
+            <h:link outcome="products.xhtml" styleClass="back-link" value="Back to Products"/> <span class="back-separator">| </span> <h:link outcome="dashboard.xhtml" styleClass="back-link" value="Dashboard"/>
+        </div>
+
+        <div class="card">
+            <h2>Add a new laptop</h2>
+            <p class="lead-text">Add a laptop to the product catalogue by entering its manufacturer, model, technical specifications, and price. Fields marked with * are required.</p>
+
+            <h:form>
+                <div class="form-grid">
+                    <h3 class="form-section-heading">Product Information</h3>
+
+                    <div class="form-field">
+                        <h:outputLabel for="brand" value="Brand *"/>
+                        <h:inputText id="brand" value="#{productView.laptop.brand}"
+                                     required="true" requiredMessage="Enter the product brand, e.g. Lenovo or Dell."
+                                     styleClass="form-input" pt:placeholder="e.g. Lenovo"/>
+                        <h:message for="brand" styleClass="field-error"/>
+                        <small class="form-hint">Manufacturer of the laptop</small>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="model" value="Model *"/>
+                        <h:inputText id="model" value="#{productView.laptop.model}"
+                                     required="true" requiredMessage="Enter the product model name."
+                                     styleClass="form-input" pt:placeholder="e.g. ThinkPad X1 Carbon"/>
+                        <h:message for="model" styleClass="field-error"/>
+                        <small class="form-hint">Model name or number</small>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="display" value="Display Size (inches)"/>
+                        <h:inputText id="display" value="#{productView.laptop.displaySize}"
+                                     styleClass="form-input" pt:placeholder="e.g. 15.6 inches"/>
+                        <small class="form-hint">Screen diagonal measurement in inches</small>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="weight" value="Weight (grams)"/>
+                        <h:inputText id="weight" value="#{productView.laptop.weight}"
+                                     styleClass="form-input" pt:placeholder="e.g. 2500"/>
+                        <small class="form-hint">Approximate product weight in grams</small>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="os" value="Operating System"/>
+                        <h:selectOneMenu id="os" value="#{productView.laptop.operatingSystem}"
+                                         styleClass="form-input">
+                            <f:selectItem itemLabel="-- Select Operating System --" itemValue="" noSelectionOption="true"/>
+                            <f:selectItem itemLabel="Windows 11 Pro" itemValue="Windows 11 Pro"/>
+                            <f:selectItem itemLabel="Windows 11 Home" itemValue="Windows 11 Home"/>
+                            <f:selectItem itemLabel="Windows 10" itemValue="Windows 10"/>
+                            <f:selectItem itemLabel="macOS" itemValue="macOS"/>
+                            <f:selectItem itemLabel="Ubuntu Linux" itemValue="Ubuntu Linux"/>
+                            <f:selectItem itemLabel="Other" itemValue="Other"/>
+                        </h:selectOneMenu>
+                        <small class="form-hint">Installed operating system</small>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="camera" value="Camera"/>
+                        <h:inputText id="camera" value="#{productView.laptop.camera}"
+                                     styleClass="form-input" pt:placeholder="e.g. 1080p HD"/>
+                        <small class="form-hint">Camera specification</small>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="wifi" value="Wi-Fi"/>
+                        <h:selectOneMenu id="wifi" value="#{productView.laptop.wifi}"
+                                         styleClass="form-input">
+                            <f:selectItem itemLabel="-- Select Wi-Fi Standard --" itemValue="" noSelectionOption="true"/>
+                            <f:selectItem itemLabel="Wi-Fi 5 (802.11ac)" itemValue="Wi-Fi 5"/>
+                            <f:selectItem itemLabel="Wi-Fi 6 (802.11ax)" itemValue="Wi-Fi 6"/>
+                            <f:selectItem itemLabel="Wi-Fi 6E" itemValue="Wi-Fi 6E"/>
+                            <f:selectItem itemLabel="Wi-Fi 7" itemValue="Wi-Fi 7"/>
+                            <f:selectItem itemLabel="Other" itemValue="Other"/>
+                        </h:selectOneMenu>
+                        <small class="form-hint">Supported wireless standard</small>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="price" value="Price (AUD)"/>
+                        <h:inputText id="price" value="#{productView.laptop.price}"
+                                     converterMessage="Enter a valid price."
+                                     validatorMessage="Price must be greater than zero."
+                                     styleClass="form-input" pt:placeholder="e.g. 1899.00">
+                            <f:validateDoubleRange minimum="0.01"/>
+                        </h:inputText>
+                        <h:message for="price" styleClass="field-error"/>
+                        <small class="form-hint">Selling price in Australian dollars</small>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="stock" value="Stock Number *"/>
+                        <h:inputText id="stock" value="#{productView.laptop.stockQuantity}"
+                                     required="true" requiredMessage="Enter the stock number."
+                                     converterMessage="Enter a whole number for stock."
+                                     styleClass="form-input" pt:placeholder="e.g. 100">
+                            <f:convertNumber integerOnly="true"/>
+                            <f:validateLongRange minimum="0"/>
+                        </h:inputText>
+                        <h:message for="stock" styleClass="field-error"/>
+                        <small class="form-hint">Units currently in stock</small>
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <h:outputLabel for="description" value="Description"/>
+                        <h:inputTextarea id="description" value="#{productView.laptop.description}"
+                                     styleClass="form-input" pt:placeholder="e.g. Gaming laptop"/>
+                        <small class="form-hint">Short product description</small>
+                    </div>
+
+                    <h3 class="form-section-heading">Laptop Specifications</h3>
+
+                    <div class="form-field">
+                        <h:outputLabel for="network" value="Network Interface"/>
+                        <h:inputText id="network" value="#{productView.laptop.networkInterface}"
+                                     styleClass="form-input" pt:placeholder="e.g. Gigabit Ethernet"/>
+                        <small class="form-hint">Wired networking interfaces</small>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="hdd" value="Hard Drive"/>
+                        <h:inputText id="hdd" value="#{productView.laptop.hardDrive}"
+                                     styleClass="form-input" pt:placeholder="e.g. 512GB NVMe SSD"/>
+                        <small class="form-hint">Storage type and capacity</small>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="ports" value="Ports"/>
+                        <h:inputText id="ports" value="#{productView.laptop.ports}"
+                                     styleClass="form-input" pt:placeholder="e.g. HDMIx1 USBCx1 USBAx3"/>
+                        <small class="form-hint">Ports available on the laptop</small>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="opticalDrive" value="Optical Drive"/>
+                        <h:inputText id="opticalDrive" value="#{productView.laptop.opticalDrive}"
+                                     styleClass="form-input" pt:placeholder="e.g. DVD-RW or None"/>
+                        <small class="form-hint">Optical drive type, or None</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <h:commandButton value="Add Laptop"
+                                         action="#{productView.addLaptop}"
+                                         styleClass="btn"/>
+                        <h:link outcome="products.xhtml"
+                                styleClass="btn btn-secondary"
+                                value="Cancel"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

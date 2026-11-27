@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Search for an Order - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Search for an Order</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="products.xhtml" styleClass="nav-link" value="Products"/>
+        <h:link outcome="customers.xhtml" styleClass="nav-link" value="Customers"/>
+        <h:link outcome="orders.xhtml" styleClass="nav-link nav-active" value="Orders"/>
+        <span class="nav-separator"></span>
+        <span class="nav-user">#{authView.authenticatedUser.firstName}</span>
+        <h:form styleClass="nav-logout-form"><h:commandLink action="#{authView.logout}" styleClass="nav-link" value="Sign Out"/></h:form>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-back">
+            <h:link outcome="orders.xhtml" styleClass="back-link" value="Back to Orders"/> <span class="back-separator">| </span> <h:link outcome="dashboard.xhtml" styleClass="back-link" value="Dashboard"/>
+        </div>
+
+        <div class="card">
+            <h2>Search for an order</h2>
+            <p class="lead-text">Enter an order number to find a specific order.</p>
+
+            <h:form>
+                <div class="search-bar">
+                    <h:inputText value="#{orderView.searchOrderId}"
+                                 styleClass="form-input search-input"
+                                 pt:placeholder="Enter order number">
+                        <f:convertNumber integerOnly="true"/>
+                    </h:inputText>
+                    <h:commandButton value="Search for an order" styleClass="btn">
+                        <f:param name="searchOrderId" value="#{orderView.searchOrderId}"/>
+                    </h:commandButton>
+                </div>
+            </h:form>
+        </div>
+
+        <h:panelGroup layout="block" styleClass="listing-section" rendered="#{orderView.searchPerformed}">
+            <h2>Search Result</h2>
+
+            <h:dataTable value="#{orderView.searchResult}" var="o"
+                         styleClass="data-table" headerClass="data-table-header"
+                         rendered="#{orderView.searchResult ne null}">
+                <h:column><f:facet name="header">Order #</f:facet>#{o.id}</h:column>
+                <h:column><f:facet name="header">Customer</f:facet>#{o.customer.firstName} #{o.customer.lastName}</h:column>
+                <h:column><f:facet name="header">Product</f:facet>#{o.product.brand} #{o.product.model}</h:column>
+                <h:column>
+                    <f:facet name="header">Unit Price</f:facet>
+                    <h:outputText value="#{o.product.price}">
+                        <f:convertNumber type="currency" currencySymbol="$" minFractionDigits="2"/>
+                    </h:outputText>
+                </h:column>
+                <h:column><f:facet name="header">Qty</f:facet>#{o.quantity}</h:column>
+                <h:column>
+                    <f:facet name="header">Total Price</f:facet>
+                    <h:outputText value="#{o.totalPrice}">
+                        <f:convertNumber type="currency" currencySymbol="$" minFractionDigits="2"/>
+                    </h:outputText>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Date</f:facet>
+                    <h:outputText value="#{o.orderDate}">
+                        <f:convertDateTime pattern="dd MMM yyyy HH:mm" type="date"/>
+                    </h:outputText>
+                </h:column>
+            </h:dataTable>
+
+            <h:panelGroup layout="block" styleClass="empty-state" rendered="#{orderView.searchResult eq null}">
+                <p>No order found with that number.</p>
+            </h:panelGroup>
+        </h:panelGroup>
+    </ui:define>
+</ui:composition>

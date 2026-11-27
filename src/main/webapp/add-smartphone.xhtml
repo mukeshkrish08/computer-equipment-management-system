@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Add Smartphone - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Add Smartphone</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="products.xhtml" styleClass="nav-link" value="Products"/>
+        <h:link outcome="customers.xhtml" styleClass="nav-link" value="Customers"/>
+        <h:link outcome="orders.xhtml" styleClass="nav-link" value="Orders"/>
+        <span class="nav-separator"></span>
+        <span class="nav-user">#{authView.authenticatedUser.firstName}</span>
+        <h:form styleClass="nav-logout-form"><h:commandLink action="#{authView.logout}" styleClass="nav-link" value="Sign Out"/></h:form>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-back">
+            <h:link outcome="products.xhtml" styleClass="back-link" value="Back to Products"/> <span class="back-separator">| </span> <h:link outcome="dashboard.xhtml" styleClass="back-link" value="Dashboard"/>
+        </div>
+
+        <div class="card">
+            <h2>Add a new smartphone</h2>
+            <p class="lead-text">Add a smartphone to the product catalogue by entering its manufacturer, model, technical specifications, and price. Fields marked with * are required.</p>
+
+            <h:form>
+                <div class="form-grid">
+                    <h3 class="form-section-heading">Product Information</h3>
+
+                    <div class="form-field">
+                        <h:outputLabel for="brand" value="Brand *"/>
+                        <h:inputText id="brand" value="#{productView.smartphone.brand}" required="true" requiredMessage="Enter the product brand, e.g. Samsung or Apple." styleClass="form-input" pt:placeholder="e.g. Samsung"/>
+                        <h:message for="brand" styleClass="field-error"/>
+                        <small class="form-hint">Manufacturer of the smartphone</small>
+                    </div>
+                    <div class="form-field">
+                        <h:outputLabel for="model" value="Model *"/>
+                        <h:inputText id="model" value="#{productView.smartphone.model}" required="true" requiredMessage="Enter the product model name." styleClass="form-input" pt:placeholder="e.g. Galaxy S24 Ultra"/>
+                        <h:message for="model" styleClass="field-error"/>
+                        <small class="form-hint">Model name or number</small>
+                    </div>
+                    <div class="form-field">
+                        <h:outputLabel for="display" value="Display Size (inches)"/>
+                        <h:inputText id="display" value="#{productView.smartphone.displaySize}" styleClass="form-input" pt:placeholder="e.g. 6.8 inches"/>
+                        <small class="form-hint">Screen diagonal measurement in inches</small>
+                    </div>
+                    <div class="form-field">
+                        <h:outputLabel for="weight" value="Weight (grams)"/>
+                        <h:inputText id="weight" value="#{productView.smartphone.weight}" styleClass="form-input" pt:placeholder="e.g. 189"/>
+                        <small class="form-hint">Approximate product weight in grams</small>
+                    </div>
+                    <div class="form-field">
+                        <h:outputLabel for="os" value="Operating System"/>
+                        <h:selectOneMenu id="os" value="#{productView.smartphone.operatingSystem}" styleClass="form-input">
+                            <f:selectItem itemLabel="-- Select Operating System --" itemValue="" noSelectionOption="true"/>
+                            <f:selectItem itemLabel="Android 15" itemValue="Android 15"/>
+                            <f:selectItem itemLabel="Android 14" itemValue="Android 14"/>
+                            <f:selectItem itemLabel="Android 13" itemValue="Android 13"/>
+                            <f:selectItem itemLabel="iOS 18" itemValue="iOS 18"/>
+                            <f:selectItem itemLabel="iOS 17" itemValue="iOS 17"/>
+                            <f:selectItem itemLabel="Other" itemValue="Other"/>
+                        </h:selectOneMenu>
+                        <small class="form-hint">Installed operating system</small>
+                    </div>
+                    <div class="form-field">
+                        <h:outputLabel for="camera" value="Camera"/>
+                        <h:inputText id="camera" value="#{productView.smartphone.camera}" styleClass="form-input" pt:placeholder="e.g. 200MP Quad Camera"/>
+                        <small class="form-hint">Camera specification</small>
+                    </div>
+                    <div class="form-field">
+                        <h:outputLabel for="wifi" value="Wi-Fi"/>
+                        <h:selectOneMenu id="wifi" value="#{productView.smartphone.wifi}" styleClass="form-input">
+                            <f:selectItem itemLabel="-- Select Wi-Fi Standard --" itemValue="" noSelectionOption="true"/>
+                            <f:selectItem itemLabel="Wi-Fi 5 (802.11ac)" itemValue="Wi-Fi 5"/>
+                            <f:selectItem itemLabel="Wi-Fi 6 (802.11ax)" itemValue="Wi-Fi 6"/>
+                            <f:selectItem itemLabel="Wi-Fi 6E" itemValue="Wi-Fi 6E"/>
+                            <f:selectItem itemLabel="Wi-Fi 7" itemValue="Wi-Fi 7"/>
+                            <f:selectItem itemLabel="Other" itemValue="Other"/>
+                        </h:selectOneMenu>
+                        <small class="form-hint">Supported wireless standard</small>
+                    </div>
+                    <div class="form-field">
+                        <h:outputLabel for="price" value="Price (AUD)"/>
+                        <h:inputText id="price"
+                                     value="#{productView.smartphone.price}"
+                                     converterMessage="Enter a valid price."
+                                     validatorMessage="Price must be greater than zero."
+                                     styleClass="form-input"
+                                     pt:placeholder="e.g. 1949.00">
+                            <f:validateDoubleRange minimum="0.01"/>
+                        </h:inputText>
+                        <h:message for="price" styleClass="field-error"/>
+                        <small class="form-hint">Selling price in Australian dollars</small>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="stock" value="Stock Number *"/>
+                        <h:inputText id="stock" value="#{productView.smartphone.stockQuantity}"
+                                     required="true" requiredMessage="Enter the stock number."
+                                     converterMessage="Enter a whole number for stock."
+                                     styleClass="form-input" pt:placeholder="e.g. 100">
+                            <f:convertNumber integerOnly="true"/>
+                            <f:validateLongRange minimum="0"/>
+                        </h:inputText>
+                        <h:message for="stock" styleClass="field-error"/>
+                        <small class="form-hint">Units currently in stock</small>
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <h:outputLabel for="description" value="Description"/>
+                        <h:inputTextarea id="description" value="#{productView.smartphone.description}"
+                                     styleClass="form-input" pt:placeholder="e.g. Flagship 5G phone"/>
+                        <small class="form-hint">Short product description</small>
+                    </div>
+
+                    <h3 class="form-section-heading">Smartphone Specifications</h3>
+
+                    <div class="form-field">
+                        <h:outputLabel for="cellular" value="Cellular Connectivity"/>
+                        <h:selectOneMenu id="cellular" value="#{productView.smartphone.cellularConnectivity}" styleClass="form-input">
+                            <f:selectItem itemLabel="-- Select Cellular Connectivity --" itemValue="" noSelectionOption="true"/>
+                            <f:selectItem itemLabel="5G" itemValue="5G"/>
+                            <f:selectItem itemLabel="4G LTE" itemValue="4G LTE"/>
+                            <f:selectItem itemLabel="4G" itemValue="4G"/>
+                            <f:selectItem itemLabel="Other" itemValue="Other"/>
+                        </h:selectOneMenu>
+                        <small class="form-hint">Mobile network technology, e.g. 4G LTE, 5G</small>
+                    </div>
+                    <div class="form-field">
+                        <h:outputLabel for="location" value="Location"/>
+                        <h:inputText id="location" value="#{productView.smartphone.location}" styleClass="form-input" pt:placeholder="e.g. GPS, Galileo"/>
+                        <small class="form-hint">Supported positioning systems</small>
+                    </div>
+                    <div class="form-field">
+                        <h:outputLabel for="sim" value="SIM Card Type"/>
+                        <h:selectOneMenu id="sim" value="#{productView.smartphone.simCard}" styleClass="form-input">
+                            <f:selectItem itemLabel="-- Select SIM Card Type --" itemValue="" noSelectionOption="true"/>
+                            <f:selectItem itemLabel="Nano-SIM" itemValue="Nano-SIM"/>
+                            <f:selectItem itemLabel="eSIM" itemValue="eSIM"/>
+                            <f:selectItem itemLabel="Nano-SIM + eSIM" itemValue="Nano-SIM + eSIM"/>
+                            <f:selectItem itemLabel="Dual Nano-SIM" itemValue="Dual Nano-SIM"/>
+                            <f:selectItem itemLabel="Other" itemValue="Other"/>
+                        </h:selectOneMenu>
+                        <small class="form-hint">SIM format supported by the device</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <h:commandButton value="Add Smartphone" action="#{productView.addSmartphone}" styleClass="btn"/>
+                        <h:link outcome="products.xhtml" styleClass="btn btn-secondary" value="Cancel"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

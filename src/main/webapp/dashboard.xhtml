@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html">
+
+    <ui:define name="title">Dashboard - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Computer Equipment Store</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="products.xhtml" styleClass="nav-link" value="Products"/>
+        <h:link outcome="customers.xhtml" styleClass="nav-link" value="Customers"/>
+        <h:link outcome="orders.xhtml" styleClass="nav-link" value="Orders"/>
+        <span class="nav-separator"></span>
+        <span class="nav-user">#{authView.authenticatedUser.firstName}</span>
+        <h:form styleClass="nav-logout-form">
+            <h:commandLink action="#{authView.logout}"
+                           styleClass="nav-link"
+                           value="Sign Out"/>
+        </h:form>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="dashboard-welcome">
+            <h2>Welcome back, #{authView.authenticatedUser.firstName}</h2>
+            <p>What would you like to do?</p>
+
+        <div class="info-notice">
+            <p><strong>Getting started:</strong>
+            1. Add laptops and smartphones to the product catalogue.
+            2. Register customers for order processing.
+            3. Create orders by linking customers with products.</p>
+        </div>
+        </div>
+
+        <div class="action-grid">
+            <h:link outcome="products.xhtml" styleClass="action-tile">
+                <h3>View Products</h3>
+                <p>Browse the laptop and smartphone catalogue.</p>
+            </h:link>
+            <h:link outcome="add-laptop.xhtml" styleClass="action-tile">
+                <h3>Add Laptop</h3>
+                <p>Register a new laptop product.</p>
+            </h:link>
+            <h:link outcome="add-smartphone.xhtml" styleClass="action-tile">
+                <h3>Add Smartphone</h3>
+                <p>Register a new smartphone product.</p>
+            </h:link>
+            <h:link outcome="customers.xhtml" styleClass="action-tile">
+                <h3>View Customers</h3>
+                <p>Browse registered customer records.</p>
+            </h:link>
+            <h:link outcome="add-customer.xhtml" styleClass="action-tile">
+                <h3>Add Customer</h3>
+                <p>Register a new customer.</p>
+            </h:link>
+            <h:link outcome="orders.xhtml" styleClass="action-tile">
+                <h3>View Orders</h3>
+                <p>Browse all customer orders.</p>
+            </h:link>
+            <h:link outcome="add-order.xhtml" styleClass="action-tile">
+                <h3>Create Order</h3>
+                <p>Place a new order for a customer.</p>
+            </h:link>
+        </div>
+    </ui:define>
+
+</ui:composition>

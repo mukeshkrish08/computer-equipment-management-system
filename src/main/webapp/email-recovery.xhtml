@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Account Recovery - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Account Recovery</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="login.xhtml" styleClass="nav-link" value="Sign In"/>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="card card-narrow">
+            <h2>Recover your account</h2>
+            <p class="lead-text">Enter the email address associated with your account.
+               We will send a recovery code to reset your password.</p>
+
+            <h:form>
+                <div class="form-grid form-single-col">
+                    <div class="form-field">
+                        <h:outputLabel for="recoveryEmail" value="Email address"/>
+                        <h:inputText id="recoveryEmail"
+                                     value="#{authView.recoveryEmail}"
+                                     required="true"
+                                     requiredMessage="Please enter your email address."
+                                     validatorMessage="Please enter a valid email address."
+                                     styleClass="form-input"
+                                     pt:placeholder="Enter your registered email address">
+                            <f:validateRegex
+                                    pattern="^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$"/>
+                        </h:inputText>
+                        <h:message for="recoveryEmail" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-actions">
+                        <h:commandButton value="Send Recovery Code"
+                                         action="#{authView.initiateRecovery}"
+                                         styleClass="btn"/>
+                        <h:link outcome="login.xhtml"
+                                styleClass="btn btn-secondary"
+                                value="Back to Sign In"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+
+</ui:composition>

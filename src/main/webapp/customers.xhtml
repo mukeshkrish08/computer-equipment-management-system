@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Customers - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Customers</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="products.xhtml" styleClass="nav-link" value="Products"/>
+        <h:link outcome="customers.xhtml" styleClass="nav-link nav-active" value="Customers"/>
+        <h:link outcome="orders.xhtml" styleClass="nav-link" value="Orders"/>
+        <span class="nav-separator"></span>
+        <span class="nav-user">#{authView.authenticatedUser.firstName}</span>
+        <h:form styleClass="nav-logout-form"><h:commandLink action="#{authView.logout}" styleClass="nav-link" value="Sign Out"/></h:form>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-back">
+            <h:link outcome="dashboard.xhtml" styleClass="back-link" value="Back to Dashboard"/>
+        </div>
+        <div class="page-actions">
+            <h:link outcome="add-customer.xhtml" styleClass="btn" value="Add Customer"/>
+            <h:link outcome="search-customer.xhtml" styleClass="btn btn-secondary" value="Search for a Customer"/>
+        </div>
+
+        <div class="listing-section">
+            <h2>All Customers
+                <span class="count-badge">#{customerView.customerList.size()}</span>
+            </h2>
+
+            <h:dataTable value="#{customerView.customerList}" var="c"
+                         styleClass="data-table"
+                         headerClass="data-table-header"
+                         rendered="#{not empty customerView.customerList}">
+                <h:column><f:facet name="header">Name</f:facet>#{c.firstName} #{c.lastName}</h:column>
+                <h:column><f:facet name="header">Email</f:facet>#{c.email}</h:column>
+                <h:column><f:facet name="header">Phone</f:facet>#{c.phone}</h:column>
+                <h:column><f:facet name="header">Address</f:facet>#{c.address}</h:column>
+                <h:column>
+                    <f:facet name="header">Orders</f:facet>
+                    #{customerView.getOrderCount(c)}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Action</f:facet>
+                    <h:link outcome="customer-detail.xhtml" value="View Details">
+                        <f:param name="customerId" value="#{c.id}"/>
+                    </h:link>
+                </h:column>
+            </h:dataTable>
+
+            <h:panelGroup layout="block" styleClass="empty-state" rendered="#{empty customerView.customerList}">
+                <p>No customers have been registered yet.</p>
+                <p class="form-hint">Add a customer before creating an order.</p>
+                <h:link outcome="add-customer.xhtml" styleClass="btn btn-secondary" value="Add Customer"/>
+            </h:panelGroup>
+        </div>
+    </ui:define>
+</ui:composition>

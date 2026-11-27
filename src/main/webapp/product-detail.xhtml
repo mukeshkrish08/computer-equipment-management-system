@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core">
+
+    <ui:define name="title">Product Detail - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Product Detail</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="products.xhtml" styleClass="nav-link" value="Products"/>
+        <h:link outcome="customers.xhtml" styleClass="nav-link" value="Customers"/>
+        <h:link outcome="orders.xhtml" styleClass="nav-link" value="Orders"/>
+        <span class="nav-separator"></span>
+        <span class="nav-user">#{authView.authenticatedUser.firstName}</span>
+        <h:form styleClass="nav-logout-form"><h:commandLink action="#{authView.logout}" styleClass="nav-link" value="Sign Out"/></h:form>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-back">
+            <h:link outcome="products.xhtml" styleClass="back-link" value="Back to Products"/> <span class="back-separator">| </span> <h:link outcome="dashboard.xhtml" styleClass="back-link" value="Dashboard"/>
+        </div>
+        <!-- Product found -->
+        <h:panelGroup layout="block" styleClass="card" rendered="#{productView.selectedProduct ne null}">
+            <h2>#{productView.selectedProduct.brand} #{productView.selectedProduct.model}</h2>
+            <span class="type-badge">#{productView.getProductType(productView.selectedProduct)}</span>
+
+            <div class="detail-grid">
+                <h3 class="form-section-heading">Product Information</h3>
+
+                <div class="detail-row">
+                    <span class="detail-label">Brand</span>
+                    <span class="detail-value">#{productView.selectedProduct.brand}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Model</span>
+                    <span class="detail-value">#{productView.selectedProduct.model}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Display Size</span>
+                    <span class="detail-value">#{productView.selectedProduct.displaySize}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Weight</span>
+                    <span class="detail-value">#{productView.selectedProduct.weight}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Operating System</span>
+                    <span class="detail-value">#{productView.selectedProduct.operatingSystem}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Camera</span>
+                    <span class="detail-value">#{productView.selectedProduct.camera}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Wi-Fi</span>
+                    <span class="detail-value">#{productView.selectedProduct.wifi}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Price</span>
+                    <span class="detail-value">
+                        <h:outputText value="#{productView.selectedProduct.price}">
+                            <f:convertNumber type="currency" currencySymbol="$" minFractionDigits="2"/>
+                        </h:outputText>
+                    </span>
+                </div>
+
+                <!-- Laptop-specific fields -->
+                <ui:fragment rendered="#{productView.laptopSelected}">
+                    <h3 class="form-section-heading">Laptop Specifications</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Network Interface</span>
+                        <span class="detail-value">#{productView.selectedLaptop.networkInterface}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Hard Drive</span>
+                        <span class="detail-value">#{productView.selectedLaptop.hardDrive}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Ports</span>
+                        <span class="detail-value">#{productView.selectedLaptop.ports}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Optical Drive</span>
+                        <span class="detail-value">#{productView.selectedLaptop.opticalDrive}</span>
+                    </div>
+                </ui:fragment>
+
+                <!-- Smartphone-specific fields -->
+                <ui:fragment rendered="#{productView.smartphoneSelected}">
+                    <h3 class="form-section-heading">Smartphone Specifications</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Cellular Connectivity</span>
+                        <span class="detail-value">#{productView.selectedSmartphone.cellularConnectivity}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Location</span>
+                        <span class="detail-value">#{productView.selectedSmartphone.location}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">SIM Card</span>
+                        <span class="detail-value">#{productView.selectedSmartphone.simCard}</span>
+                    </div>
+                </ui:fragment>
+            </div>
+
+            <div class="form-actions">
+                <h:link outcome="products.xhtml" styleClass="btn btn-secondary" value="Back to Products"/>
+            </div>
+        </h:panelGroup>
+
+        <!-- Product not found -->
+        <h:panelGroup layout="block" styleClass="card" rendered="#{productView.selectedProduct eq null}">
+            <div class="empty-state">
+                <p>Product not found.</p>
+                <h:link outcome="products.xhtml" styleClass="btn btn-secondary" value="Back to Products"/>
+            </div>
+        </h:panelGroup>
+    </ui:define>
+</ui:composition>

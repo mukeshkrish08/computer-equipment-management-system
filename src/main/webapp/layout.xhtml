@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title><ui:insert name="title">Computer Equipment Store</ui:insert></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:outputStylesheet name="css/application.css"/>
+</h:head>
+<h:body>
+
+    <!-- Application header -->
+    <header class="app-header">
+        <div class="app-header-inner">
+            <div class="app-header-brand">
+                <h1><ui:insert name="heading">Computer Equipment Store</ui:insert></h1>
+                <p class="app-header-subtitle">E-Business Web Application</p>
+            </div>
+            <nav class="app-header-nav">
+                <ui:insert name="header-nav">
+                    <!-- Public pages override this minimally.
+                         Protected pages show full navigation. -->
+                </ui:insert>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Global messages (FacesMessages from backing beans) -->
+    <div class="page-container">
+        <h:messages globalOnly="true"
+                    styleClass="global-messages"
+                    errorClass="msg-error"
+                    infoClass="msg-info"
+                    warnClass="msg-warn"
+                    rendered="#{facesContext.messageList.size() > 0}"/>
+
+        <ui:insert name="content">
+            <!-- Page content goes here -->
+        </ui:insert>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>Computer Equipment Management System v1.0</p>
+    </footer>
+
+</h:body>
+</html>

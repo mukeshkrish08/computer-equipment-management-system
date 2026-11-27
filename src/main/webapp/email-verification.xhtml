@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Verify Email - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Create Account</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="login.xhtml" styleClass="nav-link" value="Sign In"/>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="card card-narrow">
+            <h2>Verify your email</h2>
+            <p class="lead-text">Enter your email address. We will send a
+               verification code to confirm your identity.</p>
+
+            <h:form>
+                <div class="form-grid form-single-col">
+                    <div class="form-field">
+                        <h:outputLabel for="email" value="Email address"/>
+                        <h:inputText id="email"
+                                     value="#{authView.regEmail}"
+                                     required="true"
+                                     requiredMessage="Please enter your email address."
+                                     validatorMessage="Please enter a valid email address."
+                                     styleClass="form-input"
+                                     pt:placeholder="Enter your email address">
+                            <f:validateRegex
+                                    pattern="^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$"/>
+                        </h:inputText>
+                        <h:message for="email" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-actions">
+                        <h:commandButton value="Send Verification Code"
+                                         action="#{authView.initiateRegistration}"
+                                         styleClass="btn"/>
+                        <h:link outcome="index.xhtml"
+                                styleClass="btn btn-secondary"
+                                value="Cancel"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+
+</ui:composition>

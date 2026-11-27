@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Add Customer - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Add Customer</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="products.xhtml" styleClass="nav-link" value="Products"/>
+        <h:link outcome="customers.xhtml" styleClass="nav-link" value="Customers"/>
+        <h:link outcome="orders.xhtml" styleClass="nav-link" value="Orders"/>
+        <span class="nav-separator"></span>
+        <span class="nav-user">#{authView.authenticatedUser.firstName}</span>
+        <h:form styleClass="nav-logout-form"><h:commandLink action="#{authView.logout}" styleClass="nav-link" value="Sign Out"/></h:form>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="page-back">
+            <h:link outcome="customers.xhtml" styleClass="back-link" value="Back to Customers"/> <span class="back-separator">| </span> <h:link outcome="dashboard.xhtml" styleClass="back-link" value="Dashboard"/>
+        </div>
+
+        <div class="card">
+            <h2>Register a new customer</h2>
+            <p class="lead-text">Enter the customer details below. Fields marked with * are required.</p>
+
+            <h:form>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <h:outputLabel for="firstName" value="First Name *"/>
+                        <h:inputText id="firstName" value="#{customerView.customer.firstName}"
+                                     required="true" requiredMessage="Enter the customer's first name."
+                                     styleClass="form-input" pt:placeholder="e.g. John"/>
+                        <h:message for="firstName" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="lastName" value="Last Name *"/>
+                        <h:inputText id="lastName" value="#{customerView.customer.lastName}"
+                                     required="true" requiredMessage="Enter the customer's last name."
+                                     styleClass="form-input" pt:placeholder="e.g. Smith"/>
+                        <h:message for="lastName" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="email" value="Email"/>
+                        <h:inputText id="email"
+                                     value="#{customerView.customer.email}"
+                                     validatorMessage="Please enter a valid email address."
+                                     styleClass="form-input"
+                                     pt:placeholder="e.g. john.smith@example.com">
+                            <f:validateRegex
+                                    pattern="^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$"/>
+                        </h:inputText>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="phone" value="Phone"/>
+                        <h:inputText id="phone" value="#{customerView.customer.phone}"
+                                     styleClass="form-input" pt:placeholder="e.g. 0411 222 333"/>
+                    </div>
+
+                    <div class="form-field form-field-full">
+                        <h:outputLabel for="address" value="Address"/>
+                        <h:inputText id="address" value="#{customerView.customer.address}"
+                                     styleClass="form-input" pt:placeholder="e.g. 15 Collins Street, Melbourne VIC 3000"/>
+                    </div>
+
+                    <div class="form-actions">
+                        <h:commandButton value="Add Customer" action="#{customerView.addCustomer}" styleClass="btn"/>
+                        <h:link outcome="customers.xhtml" styleClass="btn btn-secondary" value="Cancel"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

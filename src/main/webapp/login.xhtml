@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<ui:composition template="layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:pt="jakarta.faces.passthrough">
+
+    <ui:define name="title">Sign In - Computer Equipment Store</ui:define>
+    <ui:define name="heading">Sign In</ui:define>
+
+    <ui:define name="header-nav">
+        <h:link outcome="index.xhtml" styleClass="nav-link" value="Back to Welcome"/>
+    </ui:define>
+
+    <ui:define name="content">
+        <div class="card card-narrow">
+            <h2>Sign in to your account</h2>
+
+            <h:form>
+                <div class="form-grid form-single-col">
+                    <div class="form-field">
+                        <h:outputLabel for="username" value="Username"/>
+                        <h:inputText id="username"
+                                     value="#{authView.username}"
+                                     required="true"
+                                     requiredMessage="Please enter your username."
+                                     styleClass="form-input" pt:placeholder="Enter your username"/>
+                        <h:message for="username" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-field">
+                        <h:outputLabel for="password" value="Password"/>
+                        <h:inputSecret id="password"
+                                       value="#{authView.password}"
+                                       required="true"
+                                       requiredMessage="Please enter your password."
+                                       styleClass="form-input" pt:placeholder="Enter your password"/>
+                        <h:message for="password" styleClass="field-error"/>
+                    </div>
+
+                    <div class="form-actions">
+                        <h:commandButton value="Sign In"
+                                         action="#{authView.login}"
+                                         styleClass="btn"/>
+                    </div>
+                </div>
+            </h:form>
+
+            <div class="form-links">
+                <p><h:link outcome="email-recovery.xhtml" value="Forgot your username or password?"/></p>
+                <p><h:link outcome="email-verification.xhtml" value="Create a new account"/></p>
+            </div>
+        </div>
+    </ui:define>
+
+</ui:composition>
