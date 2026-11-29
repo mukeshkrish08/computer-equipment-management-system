@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#00000025"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1050" height="620" rx="12" fill="#F8F9FA"/>
+  <text x="525" y="35" text-anchor="middle" font-size="20" font-weight="700" fill="#2C3E50">Entity-Relationship Diagram</text>
+  <text x="525" y="55" text-anchor="middle" font-size="12" fill="#7F8C8D">JPA JOINED Inheritance + @ManyToOne / @OneToMany Relationships</text>
+
+  <!-- ===== ROW 1: CUSTOMER | PRODUCT | USER_ACCOUNT ===== -->
+
+  <!-- CUSTOMER TABLE (orange) - x=30, w=260 -->
+  <rect x="30" y="75" width="260" height="170" rx="8" fill="#FFF" stroke="#F0AD4E" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="30" y="75" width="260" height="32" rx="8" fill="#F0AD4E"/>
+  <rect x="30" y="95" width="260" height="12" fill="#F0AD4E"/>
+  <text x="160" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#FFF">CUSTOMER</text>
+
+  <text x="48" y="128" font-size="11" fill="#E74C3C" font-weight="600">PK</text>
+  <text x="78" y="128" font-size="11" font-weight="600" fill="#2C3E50">ID</text>
+  <text x="195" y="128" font-size="10" fill="#7F8C8D">BIGINT IDENTITY</text>
+
+  <text x="78" y="148" font-size="11" fill="#2C3E50">FIRST_NAME</text>
+  <text x="195" y="148" font-size="10" fill="#7F8C8D">NOT NULL</text>
+  <text x="78" y="168" font-size="11" fill="#2C3E50">LAST_NAME</text>
+  <text x="195" y="168" font-size="10" fill="#7F8C8D">NOT NULL</text>
+  <text x="78" y="188" font-size="11" fill="#2C3E50">EMAIL</text>
+  <text x="78" y="208" font-size="11" fill="#2C3E50">PHONE</text>
+  <text x="78" y="228" font-size="11" fill="#2C3E50">ADDRESS</text>
+
+  <!-- PRODUCT TABLE (blue, abstract) - x=330, w=390 -->
+  <rect x="330" y="75" width="390" height="200" rx="8" fill="#FFF" stroke="#4A90D9" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="330" y="75" width="390" height="32" rx="8" fill="#4A90D9"/>
+  <rect x="330" y="95" width="390" height="12" fill="#4A90D9"/>
+  <text x="525" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#FFF">PRODUCT</text>
+  <text x="400" y="96" font-size="9" fill="#DCE6F0">abstract</text>
+
+  <text x="348" y="128" font-size="11" fill="#E74C3C" font-weight="600">PK</text>
+  <text x="378" y="128" font-size="11" font-weight="600" fill="#2C3E50">ID</text>
+  <text x="580" y="128" font-size="10" fill="#7F8C8D">BIGINT IDENTITY</text>
+
+  <text x="378" y="148" font-size="11" fill="#2C3E50">DTYPE</text>
+  <text x="580" y="148" font-size="10" fill="#7F8C8D">VARCHAR (discriminator)</text>
+
+  <text x="378" y="168" font-size="11" fill="#2C3E50">NAME, BRAND</text>
+  <text x="580" y="168" font-size="10" fill="#7F8C8D">VARCHAR NOT NULL</text>
+
+  <text x="378" y="188" font-size="11" fill="#2C3E50">PRICE</text>
+  <text x="580" y="188" font-size="10" fill="#7F8C8D">DOUBLE</text>
+
+  <text x="378" y="208" font-size="11" fill="#2C3E50">STOCK_QUANTITY</text>
+  <text x="580" y="208" font-size="10" fill="#7F8C8D">INT NOT NULL (default 0)</text>
+
+  <text x="378" y="228" font-size="11" fill="#95A5A6">DISPLAY_SIZE, WEIGHT, OS...</text>
+  <text x="580" y="228" font-size="10" fill="#7F8C8D">VARCHAR</text>
+
+  <line x1="330" y1="240" x2="720" y2="240" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="525" y="262" text-anchor="middle" font-size="10" fill="#4A90D9" font-style="italic">@Inheritance(JOINED) @DiscriminatorColumn("DTYPE")</text>
+
+  <!-- USER_ACCOUNT TABLE (purple) - x=760, w=260 -->
+  <rect x="760" y="75" width="260" height="170" rx="8" fill="#FFF" stroke="#9B59B6" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="760" y="75" width="260" height="32" rx="8" fill="#9B59B6"/>
+  <rect x="760" y="95" width="260" height="12" fill="#9B59B6"/>
+  <text x="890" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#FFF">USER_ACCOUNT</text>
+
+  <text x="778" y="128" font-size="11" fill="#E74C3C" font-weight="600">PK</text>
+  <text x="808" y="128" font-size="11" font-weight="600" fill="#2C3E50">ID</text>
+  <text x="920" y="128" font-size="10" fill="#7F8C8D">BIGINT IDENTITY</text>
+
+  <text x="808" y="148" font-size="11" fill="#2C3E50">USERNAME</text>
+  <text x="920" y="148" font-size="10" fill="#7F8C8D">UNIQUE</text>
+  <text x="808" y="168" font-size="11" fill="#2C3E50">PASSWORD_HASH</text>
+  <text x="920" y="168" font-size="10" fill="#7F8C8D">VARCHAR(256)</text>
+  <text x="808" y="188" font-size="11" fill="#2C3E50">EMAIL</text>
+  <text x="920" y="188" font-size="10" fill="#7F8C8D">UNIQUE</text>
+  <text x="808" y="208" font-size="11" fill="#2C3E50">FIRST_NAME, LAST_NAME</text>
+  <text x="808" y="228" font-size="11" fill="#2C3E50">REGISTERED_DATE</text>
+  <text x="920" y="228" font-size="10" fill="#7F8C8D">TIMESTAMP</text>
+
+  <!-- UserAccount standalone annotation (below box) -->
+  <text x="890" y="263" text-anchor="middle" font-size="10" fill="#9B59B6" font-style="italic">Separate auth subsystem</text>
+  <text x="890" y="277" text-anchor="middle" font-size="10" fill="#9B59B6" font-style="italic">(no FK to Customer)</text>
+
+  <!-- ===== ROW 2: LAPTOP | CUSTOMER_ORDER | SMARTPHONE ===== -->
+
+  <!-- LAPTOP TABLE (green) - x=30, w=280 -->
+  <rect x="30" y="350" width="280" height="150" rx="8" fill="#FFF" stroke="#5CB85C" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="30" y="350" width="280" height="32" rx="8" fill="#5CB85C"/>
+  <rect x="30" y="370" width="280" height="12" fill="#5CB85C"/>
+  <text x="170" y="371" text-anchor="middle" font-size="14" font-weight="700" fill="#FFF">LAPTOP</text>
+
+  <text x="50" y="405" font-size="11" fill="#E74C3C" font-weight="600">PK/FK</text>
+  <text x="100" y="405" font-size="11" font-weight="600" fill="#2C3E50">ID</text>
+  <text x="220" y="405" font-size="10" fill="#7F8C8D">FK → PRODUCT</text>
+
+  <text x="100" y="425" font-size="11" fill="#2C3E50">NETWORK_INTERFACE</text>
+  <text x="100" y="445" font-size="11" fill="#2C3E50">HARD_DRIVE</text>
+  <text x="100" y="465" font-size="11" fill="#2C3E50">PORTS</text>
+  <text x="100" y="485" font-size="11" fill="#2C3E50">OPTICAL_DRIVE</text>
+
+  <!-- SMARTPHONE TABLE (green) - x=720, w=280 -->
+  <rect x="720" y="350" width="280" height="135" rx="8" fill="#FFF" stroke="#5CB85C" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="720" y="350" width="280" height="32" rx="8" fill="#5CB85C"/>
+  <rect x="720" y="370" width="280" height="12" fill="#5CB85C"/>
+  <text x="860" y="371" text-anchor="middle" font-size="14" font-weight="700" fill="#FFF">SMARTPHONE</text>
+
+  <text x="740" y="405" font-size="11" fill="#E74C3C" font-weight="600">PK/FK</text>
+  <text x="790" y="405" font-size="11" font-weight="600" fill="#2C3E50">ID</text>
+  <text x="910" y="405" font-size="10" fill="#7F8C8D">FK → PRODUCT</text>
+
+  <text x="790" y="425" font-size="11" fill="#2C3E50">CELLULAR_CONNECTIVITY</text>
+  <text x="790" y="445" font-size="11" fill="#2C3E50">SIM_CARD</text>
+  <text x="790" y="465" font-size="11" fill="#2C3E50">LOCATION</text>
+
+  <!-- CUSTOMER_ORDER TABLE (red) - x=385, w=280 -->
+  <rect x="385" y="410" width="280" height="190" rx="8" fill="#FFF" stroke="#D9534F" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="385" y="410" width="280" height="32" rx="8" fill="#D9534F"/>
+  <rect x="385" y="430" width="280" height="12" fill="#D9534F"/>
+  <text x="525" y="431" text-anchor="middle" font-size="14" font-weight="700" fill="#FFF">CUSTOMER_ORDER</text>
+
+  <text x="403" y="465" font-size="11" fill="#E74C3C" font-weight="600">PK</text>
+  <text x="433" y="465" font-size="11" font-weight="600" fill="#2C3E50">ID</text>
+  <text x="560" y="465" font-size="10" fill="#7F8C8D">BIGINT IDENTITY</text>
+
+  <text x="403" y="485" font-size="11" fill="#E67E22" font-weight="600">FK</text>
+  <text x="433" y="485" font-size="11" fill="#2C3E50">CUSTOMER_ID</text>
+  <text x="560" y="485" font-size="10" fill="#7F8C8D">→ CUSTOMER</text>
+
+  <text x="403" y="505" font-size="11" fill="#E67E22" font-weight="600">FK</text>
+  <text x="433" y="505" font-size="11" fill="#2C3E50">PRODUCT_ID</text>
+  <text x="560" y="505" font-size="10" fill="#7F8C8D">→ PRODUCT</text>
+
+  <text x="433" y="525" font-size="11" fill="#2C3E50">ORDER_DATE</text>
+  <text x="560" y="525" font-size="10" fill="#7F8C8D">TIMESTAMP</text>
+
+  <text x="433" y="545" font-size="11" fill="#2C3E50">QUANTITY</text>
+  <text x="560" y="545" font-size="10" fill="#7F8C8D">INT NOT NULL</text>
+
+  <line x1="385" y1="558" x2="665" y2="558" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="525" y="580" text-anchor="middle" font-size="10" fill="#D9534F" font-style="italic">@PrePersist: auto-set orderDate, default qty=1</text>
+
+  <!-- ===== INHERITANCE LINES (orthogonal L-shaped + hollow triangles at Product) ===== -->
+
+  <!-- Laptop → Product: up from Laptop, right to below Product, up into Product bottom -->
+  <path d="M 170,350 L 170,310 L 430,310 L 430,287" fill="none" stroke="#5CB85C" stroke-width="2"/>
+  <polygon points="430,275 423,287 437,287" fill="#FFF" stroke="#5CB85C" stroke-width="1.5"/>
+
+  <!-- Smartphone → Product: up from Smartphone, left to below Product, up into Product bottom -->
+  <path d="M 860,350 L 860,310 L 620,310 L 620,287" fill="none" stroke="#5CB85C" stroke-width="2"/>
+  <polygon points="620,275 613,287 627,287" fill="#FFF" stroke="#5CB85C" stroke-width="1.5"/>
+
+  <!-- ===== RELATIONSHIP: Customer 1:N Order (routed ABOVE Laptop box) ===== -->
+  <path d="M 160,245 L 160,300 L 350,300 L 350,485 L 385,485" fill="none" stroke="#E67E22" stroke-width="2.5"/>
+  <circle cx="160" cy="245" r="4" fill="#E67E22"/>
+  <polygon points="385,485 375,479 375,491" fill="#E67E22"/>
+  <text x="100" y="290" font-size="11" fill="#E67E22" font-weight="600">1</text>
+  <text x="358" y="480" font-size="11" fill="#E67E22" font-weight="600">N</text>
+
+  <!-- ===== RELATIONSHIP: Product 1:N Order (straight vertical, in gap between inheritance lines) ===== -->
+  <path d="M 525,275 L 525,410" fill="none" stroke="#E67E22" stroke-width="2.5"/>
+  <circle cx="525" cy="275" r="4" fill="#E67E22"/>
+  <polygon points="525,410 519,400 531,400" fill="#E67E22"/>
+  <text x="535" y="296" font-size="11" fill="#E67E22" font-weight="600">1</text>
+  <text x="535" y="406" font-size="11" fill="#E67E22" font-weight="600">N</text>
+</svg>

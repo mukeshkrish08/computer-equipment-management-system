@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#00000025"/>
+    </filter>
+    <marker id="arrowDown" markerWidth="8" markerHeight="8" refX="4" refY="8" orient="auto">
+      <polygon points="0,0 4,8 8,0" fill="#95A5A6"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="780" rx="12" fill="#F8F9FA"/>
+  <text x="450" y="35" text-anchor="middle" font-size="20" font-weight="700" fill="#2C3E50">Request Lifecycle - Order Creation</text>
+  <text x="450" y="55" text-anchor="middle" font-size="12" fill="#7F8C8D">End-to-end trace through all architectural layers</text>
+
+  <!-- ===== CONTINUOUS TIMELINE (behind circles) ===== -->
+  <line x1="80" y1="95" x2="80" y2="140" stroke="#95A5A6" stroke-width="2" marker-end="url(#arrowDown)"/>
+  <line x1="80" y1="180" x2="80" y2="220" stroke="#95A5A6" stroke-width="2" marker-end="url(#arrowDown)"/>
+  <line x1="80" y1="260" x2="80" y2="320" stroke="#95A5A6" stroke-width="2" marker-end="url(#arrowDown)"/>
+  <line x1="80" y1="360" x2="80" y2="420" stroke="#95A5A6" stroke-width="2" marker-end="url(#arrowDown)"/>
+  <line x1="80" y1="460" x2="80" y2="550" stroke="#95A5A6" stroke-width="2" marker-end="url(#arrowDown)"/>
+  <line x1="80" y1="590" x2="80" y2="650" stroke="#95A5A6" stroke-width="2" marker-end="url(#arrowDown)"/>
+
+  <!-- Step 1: Browser -->
+  <rect x="60" y="75" width="40" height="40" rx="20" fill="#3498DB"/>
+  <text x="80" y="101" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">1</text>
+  <rect x="115" y="75" width="720" height="40" rx="8" fill="#FFF" stroke="#3498DB" stroke-width="2" filter="url(#shadow)"/>
+  <text x="135" y="98" font-size="13" font-weight="700" fill="#3498DB">Browser</text>
+  <text x="250" y="98" font-size="12" fill="#2C3E50">POST /add-order.xhtml (form submit: customerId, productId, quantity)</text>
+
+  <!-- Step 2: Servlet Filter -->
+  <rect x="60" y="140" width="40" height="40" rx="20" fill="#E74C3C"/>
+  <text x="80" y="166" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">2</text>
+  <rect x="115" y="140" width="720" height="55" rx="8" fill="#FFF" stroke="#E74C3C" stroke-width="2" filter="url(#shadow)"/>
+  <text x="135" y="163" font-size="13" font-weight="700" fill="#E74C3C">AuthenticationFilter</text>
+  <text x="340" y="163" font-size="12" fill="#2C3E50">doFilter() intercepts request (mapped to /*)</text>
+  <text x="135" y="182" font-size="11" fill="#7F8C8D">authView.isAuthenticated() == true  →  chain.doFilter()  →  request passes through</text>
+
+  <!-- Step 3: JSF Lifecycle -->
+  <rect x="60" y="220" width="40" height="40" rx="20" fill="#9B59B6"/>
+  <text x="80" y="246" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">3</text>
+  <rect x="115" y="220" width="720" height="75" rx="8" fill="#FFF" stroke="#9B59B6" stroke-width="2" filter="url(#shadow)"/>
+  <text x="135" y="243" font-size="13" font-weight="700" fill="#9B59B6">JSF Lifecycle (6 Phases)</text>
+  <text x="135" y="263" font-size="11" fill="#2C3E50">Restore View → Apply Request Values → Process Validations</text>
+  <text x="135" y="280" font-size="11" fill="#2C3E50">Update Model: bind selectedCustomerId, selectedProductId, quantity to backing bean fields</text>
+
+  <!-- Step 4: Backing Bean -->
+  <rect x="60" y="320" width="40" height="40" rx="20" fill="#F39C12"/>
+  <text x="80" y="346" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">4</text>
+  <rect x="115" y="320" width="720" height="75" rx="8" fill="#FFF" stroke="#F39C12" stroke-width="2" filter="url(#shadow)"/>
+  <text x="135" y="343" font-size="13" font-weight="700" fill="#F39C12">CDI Backing Bean</text>
+  <text x="335" y="343" font-size="11" fill="#7F8C8D">CustomerOrderView (@RequestScoped)</text>
+  <text x="135" y="363" font-size="11" fill="#2C3E50">Invoke Application phase calls createOrder()</text>
+  <text x="135" y="380" font-size="11" fill="#2C3E50">Validates inputs (null checks, quantity > 0) → delegates to EJB: orderService.createOrder()</text>
+
+  <!-- Step 5: EJB -->
+  <rect x="60" y="420" width="40" height="40" rx="20" fill="#27AE60"/>
+  <text x="80" y="446" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">5</text>
+  <rect x="115" y="420" width="720" height="105" rx="8" fill="#FFF" stroke="#27AE60" stroke-width="2" filter="url(#shadow)"/>
+  <text x="135" y="443" font-size="13" font-weight="700" fill="#27AE60">EJB Container</text>
+  <text x="310" y="443" font-size="11" fill="#7F8C8D">CustomerOrderService (@Stateless) - JTA Transaction starts</text>
+  <text x="135" y="466" font-size="11" fill="#2C3E50">1. em.createNamedQuery("Customer.findById")  →  resolve Customer</text>
+  <text x="135" y="484" font-size="11" fill="#2C3E50">2. em.createNamedQuery("Product.findById")   →  resolve Product</text>
+  <text x="135" y="502" font-size="11" fill="#2C3E50">3. Business rule: product.getStockQuantity() >= quantity</text>
+  <text x="135" y="518" font-size="11" fill="#E74C3C" font-weight="600">4. product.setStockQuantity(stock - quantity)  →  dirty managed entity</text>
+
+  <!-- Step 6: Transaction Commit -->
+  <rect x="60" y="550" width="40" height="40" rx="20" fill="#2C3E50"/>
+  <text x="80" y="576" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">6</text>
+  <rect x="115" y="550" width="720" height="75" rx="8" fill="#FFF" stroke="#2C3E50" stroke-width="2" filter="url(#shadow)"/>
+  <text x="135" y="573" font-size="13" font-weight="700" fill="#2C3E50">Transaction Commit</text>
+  <text x="355" y="573" font-size="11" fill="#7F8C8D">EclipseLink auto-flush → MySQL InnoDB</text>
+  <text x="135" y="593" font-size="11" fill="#E74C3C" font-weight="600">UPDATE PRODUCT SET STOCK_QUANTITY = ? WHERE ID = ?</text>
+  <text x="135" y="611" font-size="11" fill="#27AE60" font-weight="600">INSERT INTO CUSTOMER_ORDER (CUSTOMER_ID, PRODUCT_ID, ORDER_DATE, QUANTITY) VALUES (?, ?, ?, ?)</text>
+
+  <!-- Step 7: Response -->
+  <rect x="60" y="650" width="40" height="40" rx="20" fill="#3498DB"/>
+  <text x="80" y="676" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF">7</text>
+  <rect x="115" y="650" width="720" height="75" rx="8" fill="#FFF" stroke="#3498DB" stroke-width="2" filter="url(#shadow)"/>
+  <text x="135" y="673" font-size="13" font-weight="700" fill="#3498DB">JSF Navigation (PRG Pattern)</text>
+  <text x="135" y="693" font-size="11" fill="#2C3E50">Return "orders.xhtml?faces-redirect=true"  →  HTTP 302 Redirect</text>
+  <text x="135" y="710" font-size="11" fill="#2C3E50">Flash-scoped FacesMessage: "Order created successfully."  →  Browser GET /orders.xhtml</text>
+
+  <!-- Layer labels on right -->
+  <rect x="845" y="75" width="10" height="40" rx="3" fill="#3498DB"/>
+  <rect x="845" y="140" width="10" height="55" rx="3" fill="#E74C3C"/>
+  <rect x="845" y="220" width="10" height="170" rx="3" fill="#9B59B6"/>
+  <rect x="845" y="420" width="10" height="105" rx="3" fill="#27AE60"/>
+  <rect x="845" y="550" width="10" height="75" rx="3" fill="#2C3E50"/>
+  <rect x="845" y="650" width="10" height="75" rx="3" fill="#3498DB"/>
+
+  <!-- ===== ATOMIC BRACKET - spans steps 5 + 6 ===== -->
+  <!-- Vertical bar -->
+  <rect x="46" y="420" width="3" height="205" rx="1" fill="#E74C3C"/>
+  <!-- Top cap -->
+  <line x1="46" y1="420" x2="56" y2="420" stroke="#E74C3C" stroke-width="2.5"/>
+  <!-- Bottom cap -->
+  <line x1="46" y1="625" x2="56" y2="625" stroke="#E74C3C" stroke-width="2.5"/>
+  <!-- Label -->
+  <text x="42" y="530" text-anchor="middle" font-size="11" fill="#E74C3C" font-weight="700" transform="rotate(-90 42 530)">ATOMIC</text>
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#00000025"/>
+    </filter>
+    <marker id="tri" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto">
+      <polygon points="0 0, 12 6, 0 12" fill="none" stroke="#5D6D7E" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="700" rx="12" fill="#F8F9FA"/>
+  <text x="460" y="35" text-anchor="middle" font-size="20" font-weight="700" fill="#2C3E50">Domain Model - JPA Entity Class Hierarchy</text>
+  <text x="460" y="55" text-anchor="middle" font-size="12" fill="#7F8C8D">JOINED inheritance with discriminator column  •  Container-managed JTA transactions</text>
+
+  <!-- ══════════ PRODUCT (abstract) ══════════ -->
+  <rect x="280" y="80" width="360" height="195" rx="8" fill="#FFF" stroke="#3498DB" stroke-width="2.5" filter="url(#shadow)"/>
+  <rect x="280" y="80" width="360" height="30" rx="8" fill="#3498DB"/>
+  <rect x="280" y="100" width="360" height="10" fill="#3498DB"/>
+  <text x="460" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#FFF">«abstract» Product</text>
+  <text x="460" y="118" text-anchor="middle" font-size="10" fill="#7F8C8D">@Entity  @Inheritance(JOINED)  @DiscriminatorColumn("DTYPE")</text>
+  <line x1="290" y1="125" x2="630" y2="125" stroke="#E8E8E8"/>
+  <text x="295" y="142" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- id: Long</text>
+  <text x="295" y="157" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- name, brand, colour: String</text>
+  <text x="295" y="172" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- description: String</text>
+  <text x="295" y="187" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- price: double</text>
+  <text x="295" y="202" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- stockQuantity: int</text>
+  <text x="295" y="217" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- releaseDate: Date</text>
+  <line x1="290" y1="225" x2="630" y2="225" stroke="#E8E8E8"/>
+  <text x="295" y="241" font-size="11" fill="#7F8C8D" font-family="Consolas, monospace">+ equals(Object): boolean  «instanceof»</text>
+  <text x="295" y="256" font-size="11" fill="#7F8C8D" font-family="Consolas, monospace">+ hashCode(): int  «id-based»</text>
+  <text x="295" y="271" font-size="11" fill="#7F8C8D" font-family="Consolas, monospace">+ toString(): String</text>
+
+  <!-- Inheritance arrows -->
+  <line x1="340" y1="275" x2="340" y2="330" stroke="#5D6D7E" stroke-width="1.5"/>
+  <line x1="580" y1="275" x2="580" y2="330" stroke="#5D6D7E" stroke-width="1.5"/>
+  <polygon points="334,280 340,275 346,280" fill="none" stroke="#5D6D7E" stroke-width="1.5"/>
+  <polygon points="574,280 580,275 586,280" fill="none" stroke="#5D6D7E" stroke-width="1.5"/>
+
+  <!-- ══════════ LAPTOP ══════════ -->
+  <rect x="140" y="330" width="280" height="140" rx="8" fill="#FFF" stroke="#2ECC71" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="140" y="330" width="280" height="28" rx="8" fill="#2ECC71"/>
+  <rect x="140" y="348" width="280" height="10" fill="#2ECC71"/>
+  <text x="280" y="350" text-anchor="middle" font-size="13" font-weight="700" fill="#FFF">Laptop</text>
+  <text x="280" y="370" text-anchor="middle" font-size="10" fill="#7F8C8D">@DiscriminatorValue("Laptop")</text>
+  <line x1="150" y1="377" x2="410" y2="377" stroke="#E8E8E8"/>
+  <text x="155" y="394" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- networkInterface: String</text>
+  <text x="155" y="410" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- hardDrive: String</text>
+  <text x="155" y="426" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- ports: String</text>
+  <text x="155" y="442" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- opticalDrive: String</text>
+  <text x="155" y="460" font-size="10" fill="#95A5A6" font-style="italic">Table: LAPTOP (FK → PRODUCT.ID)</text>
+
+  <!-- ══════════ SMARTPHONE ══════════ -->
+  <rect x="470" y="330" width="310" height="140" rx="8" fill="#FFF" stroke="#E67E22" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="470" y="330" width="310" height="28" rx="8" fill="#E67E22"/>
+  <rect x="470" y="348" width="310" height="10" fill="#E67E22"/>
+  <text x="625" y="350" text-anchor="middle" font-size="13" font-weight="700" fill="#FFF">Smartphone</text>
+  <text x="625" y="370" text-anchor="middle" font-size="10" fill="#7F8C8D">@DiscriminatorValue("Smartphone")</text>
+  <line x1="480" y1="377" x2="770" y2="377" stroke="#E8E8E8"/>
+  <text x="485" y="394" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- cellularConnectivity: String</text>
+  <text x="485" y="410" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- simCard: String</text>
+  <text x="485" y="426" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- location: String</text>
+  <text x="485" y="460" font-size="10" fill="#95A5A6" font-style="italic">Table: SMARTPHONE (FK → PRODUCT.ID)</text>
+
+  <!-- ══════════ CUSTOMER ══════════ -->
+  <rect x="30" y="520" width="280" height="185" rx="8" fill="#FFF" stroke="#9B59B6" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="30" y="520" width="280" height="28" rx="8" fill="#9B59B6"/>
+  <rect x="30" y="538" width="280" height="10" fill="#9B59B6"/>
+  <text x="170" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#FFF">Customer</text>
+  <line x1="40" y1="558" x2="300" y2="558" stroke="#E8E8E8"/>
+  <text x="45" y="575" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- id: Long</text>
+  <text x="45" y="591" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- firstName, lastName: String</text>
+  <text x="45" y="607" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- email, phone: String</text>
+  <text x="45" y="623" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- address: String</text>
+  <line x1="40" y1="632" x2="300" y2="632" stroke="#E8E8E8"/>
+  <text x="45" y="649" font-size="10" fill="#9B59B6" font-weight="600">@OneToMany(cascade=ALL)</text>
+  <text x="45" y="665" font-size="11" fill="#7F8C8D" font-family="Consolas, monospace">- orders: List&lt;CustomerOrder&gt;</text>
+  <text x="45" y="692" font-size="10" fill="#95A5A6" font-style="italic">Table: CUSTOMER</text>
+
+  <!-- ══════════ CUSTOMER_ORDER ══════════ -->
+  <rect x="345" y="520" width="280" height="185" rx="8" fill="#FFF" stroke="#E74C3C" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="345" y="520" width="280" height="28" rx="8" fill="#E74C3C"/>
+  <rect x="345" y="538" width="280" height="10" fill="#E74C3C"/>
+  <text x="485" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#FFF">CustomerOrder</text>
+  <line x1="355" y1="558" x2="615" y2="558" stroke="#E8E8E8"/>
+  <text x="360" y="575" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- id: Long</text>
+  <text x="360" y="591" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- orderDate: Date</text>
+  <text x="360" y="607" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- quantity: int</text>
+  <line x1="355" y1="616" x2="615" y2="616" stroke="#E8E8E8"/>
+  <text x="360" y="633" font-size="10" fill="#E74C3C" font-weight="600">@ManyToOne</text>
+  <text x="360" y="649" font-size="11" fill="#7F8C8D" font-family="Consolas, monospace">- customer: Customer</text>
+  <text x="360" y="665" font-size="11" fill="#7F8C8D" font-family="Consolas, monospace">- product: Product</text>
+  <text x="360" y="692" font-size="10" fill="#95A5A6" font-style="italic">@PrePersist → orderDate, quantity=1</text>
+
+  <!-- ══════════ USER_ACCOUNT ══════════ -->
+  <rect x="660" y="520" width="240" height="185" rx="8" fill="#FFF" stroke="#2C3E50" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="660" y="520" width="240" height="28" rx="8" fill="#2C3E50"/>
+  <rect x="660" y="538" width="240" height="10" fill="#2C3E50"/>
+  <text x="780" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#FFF">UserAccount</text>
+  <line x1="670" y1="558" x2="890" y2="558" stroke="#E8E8E8"/>
+  <text x="675" y="575" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- id: Long</text>
+  <text x="675" y="591" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- username: String «unique»</text>
+  <text x="675" y="607" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- email: String «unique»</text>
+  <text x="675" y="623" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- passwordHash: String</text>
+  <text x="675" y="639" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- verified: boolean</text>
+  <text x="675" y="655" font-size="11" fill="#2C3E50" font-family="Consolas, monospace">- registeredDate: Date</text>
+  <line x1="670" y1="666" x2="890" y2="666" stroke="#E8E8E8"/>
+  <text x="675" y="690" font-size="10" fill="#95A5A6" font-style="italic">@PrePersist → registeredDate, verified=false</text>
+
+  <!-- Relationship: Customer 1──* CustomerOrder -->
+  <line x1="310" y1="600" x2="345" y2="600" stroke="#5D6D7E" stroke-width="1.5"/>
+  <text x="316" y="593" font-size="10" font-weight="700" fill="#5D6D7E">1</text>
+  <text x="334" y="593" font-size="10" font-weight="700" fill="#5D6D7E">*</text>
+
+  <!-- Relationship: CustomerOrder *──1 Product -->
+  <line x1="485" y1="520" x2="485" y2="470" stroke="#5D6D7E" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="492" y="490" font-size="10" font-weight="700" fill="#5D6D7E">*</text>
+  <text x="492" y="480" font-size="10" font-weight="700" fill="#5D6D7E">1</text>
+
+  <!-- Legend -->
+  <rect x="20" y="80" width="120" height="85" rx="6" fill="#FFF" stroke="#E8E8E8" stroke-width="1"/>
+  <text x="30" y="97" font-size="10" font-weight="700" fill="#2C3E50">Legend</text>
+  <line x1="38" y1="108" x2="60" y2="108" stroke="#5D6D7E" stroke-width="1.5"/>
+  <polygon points="27,108 38,103 38,113" fill="none" stroke="#5D6D7E" stroke-width="1.5"/>
+  <text x="65" y="112" font-size="10" fill="#5D6D7E">Extends</text>
+  <line x1="30" y1="128" x2="60" y2="128" stroke="#5D6D7E" stroke-width="1.5"/>
+  <text x="65" y="132" font-size="10" fill="#5D6D7E">Association</text>
+  <line x1="30" y1="148" x2="60" y2="148" stroke="#5D6D7E" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="65" y="152" font-size="10" fill="#5D6D7E">Polymorphic ref</text>
+</svg>
